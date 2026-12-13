@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.Intent;
 import android.widget.CalendarView;
+import android.widget.ImageButton;
 import android.widget.Spinner;
 import android.view.LayoutInflater;
 import android.os.Bundle;
@@ -14,7 +15,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.content.SharedPreferences;
 
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -27,7 +27,8 @@ import retrofit2.Callback;
 import retrofit2.Response;
 
 public class DetallePropiedadActivity extends AppCompatActivity {
-    private Button btnFavoritoDetalle, btnAgendarTurno, btnEnviarMensaje;
+    private Button btnAgendarTurno, btnEnviarMensaje;
+    private ImageButton btnFavoritoDetalle;
     private RecyclerView rvCarrusel;
     private TextView tvPrecio, tvDescripcion, tvSuperficie, tvRequisitos;
 
@@ -248,11 +249,11 @@ public class DetallePropiedadActivity extends AppCompatActivity {
 
     private void actualizarEstadoBoton() {
         if (esFavorito) {
-            btnFavoritoDetalle.setText("Quitar de Favoritos");
-            btnFavoritoDetalle.setCompoundDrawablesWithIntrinsicBounds(R.drawable.favorite_filled, 0, 0, 0);
+            btnFavoritoDetalle.setContentDescription("Quitar de Favoritos");
+            btnFavoritoDetalle.setImageResource(R.drawable.star_si);
         } else {
-            btnFavoritoDetalle.setText("Agregar a Favoritos");
-            btnFavoritoDetalle.setCompoundDrawablesWithIntrinsicBounds(R.drawable.favorite, 0, 0, 0);
+            btnFavoritoDetalle.setContentDescription("Agregar a Favoritos");
+            btnFavoritoDetalle.setImageResource(R.drawable.star_no);
         }
     }
 }
