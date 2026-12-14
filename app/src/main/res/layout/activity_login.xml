@@ -37,41 +37,34 @@
         <!-- Campo de usuario -->
         <EditText
             android:id="@+id/etUsuario"
-
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-
             android:hint="Correo Electronico"
             android:inputType="textPersonName"
-
+            android:drawableEnd="@drawable/ic_visibility"
+            android:drawablePadding="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
             android:paddingStart="16dp"
-            android:padding="16dp"
-
+            android:paddingEnd="16dp"
             android:background="@drawable/input_fondo"
             android:textColor="@color/text_dark"
             android:textColorHint="#757575"
-
-            android:layout_marginBottom="16dp"/>
+            android:layout_marginBottom="24dp"/>
 
         <!-- Campo de contraseña -->
         <EditText
             android:id="@+id/etPassword"
-            android:drawableEnd="@drawable/ic_visibility"
-            android:drawablePadding="8dp"
-
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-
             android:hint="Contraseña"
             android:inputType="textPassword"
 
+            android:drawableEnd="@drawable/ic_visibility"
+            android:drawablePadding="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-
             android:background="@drawable/input_fondo"
             android:textColor="@color/text_dark"
             android:textColorHint="#757575"
-
             android:layout_marginBottom="24dp"/>
 
         <!-- Boton de ingreso -->
