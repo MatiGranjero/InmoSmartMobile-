@@ -16,8 +16,12 @@ import com.google.android.material.tabs.TabLayoutMediator;
 import androidx.appcompat.app.AppCompatDelegate;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 public class MainActivity extends AppCompatActivity {
 
     private TextView tvBannerSaludo;
@@ -25,7 +29,9 @@ public class MainActivity extends AppCompatActivity {
     private TextView tvInicialUsuario;
     private BottomNavigationView bottomNavigation;
     private ViewPager2 viewPagerCarrusel;
+    private ViewPager2 viewUltimasCarrusel;
     private TabLayout tabIndicator;
+    private TabLayout tabIndicatorUltimas;
     private Handler carruselHandler;
     private Runnable carruselRunnable;
 
@@ -41,8 +47,6 @@ public class MainActivity extends AppCompatActivity {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
 
         setContentView(R.layout.activity_main);
-        setContentView(R.layout.activity_main);
-
 
         // Enlaza componentes con los ID del XML
         tvBannerSaludo = findViewById(R.id.tvBannerSaludo);
@@ -50,13 +54,17 @@ public class MainActivity extends AppCompatActivity {
         tvInicialUsuario = findViewById(R.id.tvInicialUsuario);
         bottomNavigation = findViewById(R.id.bottomNavigation);
         viewPagerCarrusel = findViewById(R.id.viewPagerCarrusel);
+        viewUltimasCarrusel = findViewById(R.id.rvUltimas);
         tabIndicator = findViewById(R.id.tabIndicator);
+        tabIndicatorUltimas = findViewById(R.id.tabIndicatorUltimas);
 
         // Enlazar Tarjetas
         cardSearch = findViewById(R.id.cardSearch);
         cardCasas = findViewById(R.id.cardCasas);
         cardLotes = findViewById(R.id.cardLotes);
         cardAlquileres = findViewById(R.id.cardAlquileres);
+
+        cargarUltimasPropiedades();
 
         // Configuración del carrusel con imágenes
         List<Integer> imagenesCarrusel = new ArrayList<>();
@@ -157,6 +165,47 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    // Muestra las 5 últimas propiedades publicadas (ID más alto primero)
+    private void cargarUltimasPropiedades() {
+        RetrofitClient.getApi().getInmueblesFiltrados(null, null, null).enqueue(new Callback<List<Inmueble>>() {
+            @Override
+            public void onResponse(Call<List<Inmueble>> call, Response<List<Inmueble>> response) {
+                if (!response.isSuccessful() || response.body() == null) return;
+
+                List<Inmueble> todas = new ArrayList<>(response.body());
+                Collections.sort(todas, (a, b) -> Integer.compare(
+                        Integer.parseInt(b.getId()), Integer.parseInt(a.getId())));
+                List<Inmueble> ultimas = todas.subList(0, Math.min(5, todas.size()));
+                viewUltimasCarrusel.setAdapter(new UltimasAdapter(ultimas));
+
+                // Los puntos se conectan cuando el carrusel ya tiene adaptador
+                new TabLayoutMediator(tabIndicatorUltimas, viewUltimasCarrusel, (tab, position) -> {
+                }).attach();
+
+                iniciarAutoScrollUltimas(ultimas.size());
+            }
+
+            @Override
+            public void onFailure(Call<List<Inmueble>> call, Throwable t) {
+                Toast.makeText(MainActivity.this, "No se pudieron cargar las propiedades", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    // Avanza las últimas propiedades cada 4 segundos
+    private void iniciarAutoScrollUltimas(int cantidad) {
+        if (cantidad < 2 || isDestroyed()) return;
+
+        carruselHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                int siguiente = (viewUltimasCarrusel.getCurrentItem() + 1) % cantidad;
+                viewUltimasCarrusel.setCurrentItem(siguiente, true);
+                carruselHandler.postDelayed(this, 5000);
+            }
+        }, 4000);
+    }
+
     // Hace que el carrusel avance solo cada 3 segundos
     private void iniciarAutoScroll(int cantidadImagenes) {
         carruselHandler = new Handler();
@@ -174,8 +223,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (carruselHandler != null && carruselRunnable != null) {
-            carruselHandler.removeCallbacks(carruselRunnable);
+        if (carruselHandler != null) {
+            carruselHandler.removeCallbacksAndMessages(null); // frena los dos carruseles
         }
     }
 

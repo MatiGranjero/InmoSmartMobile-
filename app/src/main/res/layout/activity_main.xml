@@ -193,6 +193,32 @@
 
             </LinearLayout>
 
+            <!-- ÚLTIMAS PROPIEDADES (carrusel) -->
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/rvUltimas"
+                android:layout_width="match_parent"
+                android:layout_height="130dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp" />
+
+            <!-- Indicador del carrusel -->
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tabIndicatorUltimas"
+                android:layout_width="match_parent"
+                android:layout_height="24dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:elevation="0dp"
+                android:background="@android:color/transparent"
+                app:tabBackground="@drawable/tab_selector_dot"
+                app:tabGravity="center"
+                app:tabIndicatorHeight="0dp"
+                app:tabMinWidth="16dp"
+                app:tabMaxWidth="16dp"
+                app:tabPaddingStart="2dp"
+                app:tabPaddingEnd="2dp" />
+
+
             <!-- SECCIÓN 2: Título Opciones -->
 
             <TextView
